@@ -4,7 +4,7 @@
   "description": "App de Express con HTML en SSR",
   "main": "index.js",
   "scripts": {
-    "Iniciar": "node app.js",
+    "start": "node app.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
