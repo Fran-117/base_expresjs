@@ -1,0 +1,16 @@
+{
+  "name": "base_expresjs",
+  "version": "1.0.0",
+  "description": "App de Express con HTML en SSR",
+  "main": "index.js",
+  "scripts": {
+    "Iniciar": "node app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Armando Ávila",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
