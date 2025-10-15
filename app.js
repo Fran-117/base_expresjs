@@ -61,3 +61,14 @@ app.post('/user', async (req, res) => {
     }
     })
 //Recibe los datos contenidos en req.body y verifica si el usuario está registrado
+
+app.get('/api/usuarios', async (req, res) => {
+    try {
+        const usuarios = await Usuario.find();
+        res.json(usuarios);
+    } catch (error) {
+        res.status(500).send('Error del servidor');
+        console.error('Error al obtener los usuarios:', error);
+    }
+});
+//Proporciona una API para obtener todos los usuarios en formato JSON

@@ -1,4 +1,34 @@
 <!DOCTYPE html>
 <html lang="es">
-    <h1>HOLA, SI FUNCIONO</h1>
+    <head>
+        <meta charset="UTF-8">
+        <title>USUARIOS</title>
+        <body>
+            <table border="1" id="tablaUsuarios">
+                <tr>
+                    <th>NOMBRES</th>
+                    <th>CORREOS</th>
+                    <th>NÚMEROS</th>
+                </tr>
+            </table>
+
+            <script>
+                fetch('api/usuarios')
+                    .then(res => res.json())
+                    .then(usuarios => {
+                        const tabla = document.getElementById('tablaUsuarios')
+                        usuarios.forEach(usuario => {
+                            const fila = document.createElement('tr')
+                            fila.innerHTML = `
+                                <td>${usuario.nombre}</td>
+                                <td>${usuario.email}</td>
+                                <td>${usuario.numero}</td>
+                            `;
+                            tabla.appendChild(fila);
+                        });
+                    })
+                    .catch(err => console.error('Error al cargar usuarios:', err)); 
+            </script>
+        </body>
+    </head>
 </html>
