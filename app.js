@@ -44,3 +44,20 @@ app.listen(PORT, () => {
 });
 //Ejecuta el servidor en el puerto designado y muestra un mensaje en la consola
 
+
+app.post('/user', async (req, res) => {
+    const numeroRegistrado = req.body.numero;
+    try {
+        const user = await Usuario.findOne({ numero: numeroRegistrado });
+
+        if (user){
+            res.sendFile(path.join(__dirname, 'vista','controlador.html' ))
+        } else {
+            res.send('NO ESTAS REGISTRADO')
+        }
+    } catch (error) {
+        res.status(500).send('Error del servidor');
+        console.error('Error al verificar el usuario:', error);
+    }
+    })
+//Recibe los datos contenidos en req.body y verifica si el usuario está registrado
